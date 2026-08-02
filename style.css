@@ -1,0 +1,953 @@
+/* ---------- Design-Tokens ----------
+   Bewusst kein extern geladener Font (siehe Datenschutz-Vorgabe): die
+   Windows-eigene Systemschrift Segoe UI dient hier nicht nur als
+   Kompromiss, sondern als inhaltliche Entscheidung – die Übungsumgebung
+   soll optisch an echtes Windows erinnern, damit Gelerntes leichter auf
+   das reale System übertragen werden kann. */
+:root {
+  --font-display: "Segoe UI Semibold", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "Segoe UI Mono", ui-monospace, monospace;
+
+  --bg: #f4f7f8;
+  --surface: #ffffff;
+  --ink: #1e2a33;
+  --ink-muted: #55666f;
+  --border: #d7e0e3;
+  --accent: #2b6e75;
+  --accent-strong: #1f5158;
+  --accent-bg: #e3eef0;
+
+  --node-neu: #b9c3c8;
+  --node-uebung: #c9903f;
+  --node-fast: #5fa3a8;
+  --node-sicher: #4c8c5b;
+  --node-wiederholen: #b15a3e;
+  --node-locked: #dfe5e8;
+
+  --folder-fill: #e8bd53;
+  --folder-tab: #d9a73e;
+  --file-fill: #ffffff;
+  --file-stroke: #7c8b96;
+  --file-fold: #e4e9ec;
+  --trash-fill: #eef1f2;
+  --trash-stroke: #6b7a84;
+  --zip-fill: #dbe7e2;
+  --usb-fill: #cfe0e2;
+  --usb-stroke: #45646b;
+
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(30, 42, 51, 0.08), 0 1px 2px rgba(30, 42, 51, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.25;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.4rem;
+}
+p {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+button {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.screen {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+.subtitle {
+  color: var(--ink-muted);
+}
+.section-title {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  text-transform: none;
+}
+
+/* ---------- Buttons ---------- */
+.card-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  min-height: 44px;
+}
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-strong);
+}
+.primary-btn:hover {
+  background: var(--accent-strong);
+}
+.secondary-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.secondary-btn:hover {
+  border-color: var(--accent);
+}
+.danger-btn {
+  background: #fff;
+  color: #a03d2a;
+  border: 1px solid #a03d2a;
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 4px;
+  min-height: 32px;
+}
+.icon-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* ---------- Startbildschirm ---------- */
+.session-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 44px;
+}
+.lerncode-chip {
+  font-family: var(--font-mono);
+  background: var(--accent-bg);
+  color: var(--accent-strong);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.session-date {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+.privacy-note {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+.privacy-list {
+  padding-left: 1.2rem;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Modulübersicht ---------- */
+.module-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.module-tile {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.module-num {
+  font-family: var(--font-mono);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+.module-status {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Modul-Arbeitsbereich ---------- */
+.next-step-banner {
+  background: var(--accent-bg);
+  color: var(--accent-strong);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.module-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+.path-panel {
+  flex: 0 0 220px;
+  max-width: 220px;
+}
+.competency-path {
+  width: 100%;
+  height: auto;
+}
+.path-edge {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.path-col-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  fill: var(--ink-muted);
+}
+.path-node-next circle {
+  stroke: var(--accent-strong);
+  stroke-width: 3;
+}
+.task-panel {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.task-prompt {
+  font-weight: 600;
+}
+.intro-card {
+  background: var(--accent-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.module-complete {
+  font-weight: 600;
+  color: var(--node-sicher);
+}
+
+/* ---------- Feedback ---------- */
+.feedback-panel {
+  margin-top: 12px;
+  min-height: 1.5rem;
+}
+.fb-richtig {
+  color: var(--node-sicher);
+  font-weight: 600;
+}
+.fb-falsch {
+  color: var(--node-wiederholen);
+}
+.fb-hinweis {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.fb-info {
+  color: var(--ink-muted);
+}
+
+/* ---------- Status-Übersicht ---------- */
+.status-details {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.cat-heading {
+  margin-top: 0.8rem;
+}
+.status-hint {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  margin: 4px 0 10px;
+}
+.status-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.status-item {
+  border-radius: 6px;
+}
+.status-item-btn {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  min-height: 40px;
+}
+.status-item-btn:hover {
+  border-color: var(--accent);
+}
+.status-item.active .status-item-btn {
+  border-color: var(--accent-strong);
+  background: var(--accent-bg);
+}
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.status-Sicher .status-badge {
+  background: var(--node-sicher);
+  color: #fff;
+}
+.status-Fast-sicher .status-badge {
+  background: var(--node-fast);
+  color: #fff;
+}
+.status-In-Übung .status-badge {
+  background: var(--node-uebung);
+  color: #fff;
+}
+.status-Wiederholen .status-badge {
+  background: var(--node-wiederholen);
+  color: #fff;
+}
+.status-Neu .status-badge {
+  background: var(--node-neu);
+  color: var(--ink);
+}
+
+/* ---------- Desktop-Simulation ---------- */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.toolbar-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.desktop-note {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+.desktop-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  grid-auto-rows: 96px;
+  gap: 14px;
+  background: #eef3f4;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 200px;
+  user-select: none;
+}
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 6px 4px;
+  border: 2px solid transparent;
+  position: relative;
+}
+.desktop-icon.selected {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+.icon-glyph {
+  width: 40px;
+  height: 40px;
+}
+.icon-ext {
+  position: absolute;
+  bottom: 22px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--file-stroke);
+}
+.icon-label {
+  font-size: 0.72rem;
+  text-align: center;
+  word-break: break-word;
+  max-width: 88px;
+}
+.check-btn {
+  margin-top: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+}
+.context-menu {
+  position: fixed;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  overflow: hidden;
+}
+.context-menu-item {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.context-menu-item:hover {
+  background: var(--accent-bg);
+}
+
+/* ---------- Fenster-, Taskleisten- und Startmenü-Simulation (Modul 2) ---------- */
+.window-stage {
+  position: relative;
+  background: #eef3f4;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 220px;
+}
+.taskbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+}
+.start-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 40px;
+}
+.taskbar-apps {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+.taskbar-app-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--accent-strong);
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.taskbar-app-icon:hover {
+  border-color: var(--accent);
+}
+.taskbar-clock {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.start-menu {
+  position: absolute;
+  left: 16px;
+  bottom: 66px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  overflow: hidden;
+}
+.start-menu-item {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px 14px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.start-menu-item:hover {
+  background: var(--accent-bg);
+}
+.window-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  width: min(320px, 100%);
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  cursor: grab;
+}
+.window-controls {
+  display: flex;
+  gap: 4px;
+}
+.window-ctrl-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.window-ctrl-btn.win-close:hover {
+  background: var(--node-wiederholen);
+}
+.window-ctrl-btn:not(.win-close):hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.window-body {
+  height: 90px;
+}
+.drop-zone {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 140px;
+  height: 100px;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-strong);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.stacked-window {
+  position: absolute;
+  top: calc(16px + var(--stack-index) * 24px);
+  left: calc(16px + var(--stack-index) * 24px);
+  width: 220px;
+  z-index: calc(10 - var(--stack-index));
+}
+
+/* ---------- Quiz-Aufgaben ---------- */
+.quiz-visual {
+  margin-bottom: 14px;
+}
+.fake-taskbar-clock {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+.quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.quiz-option-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+}
+.quiz-option-btn:hover {
+  border-color: var(--accent);
+}
+.mini-tree {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.mini-tree-row {
+  padding: 3px 0;
+}
+.mini-tree-type {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.fake-properties {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  max-width: 320px;
+}
+.fake-properties-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--bg);
+  padding-bottom: 4px;
+}
+.fake-properties-row span:first-child {
+  color: var(--ink-muted);
+}
+
+/* ---------- Explorer-Simulation (Module 4, 9) ---------- */
+.explorer-stage {
+  background: #eef3f4;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 220px;
+}
+.explorer-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.explorer-up-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.explorer-up-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.breadcrumb-segment {
+  background: none;
+  border: none;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px;
+}
+.breadcrumb-sep {
+  color: var(--ink-muted);
+}
+.explorer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  grid-auto-rows: 96px;
+  gap: 14px;
+}
+.explorer-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  padding: 6px 4px;
+  background: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+}
+button.explorer-item:hover {
+  border-color: var(--accent);
+}
+.explorer-item-file {
+  cursor: default;
+  opacity: 0.85;
+}
+.explorer-search-input {
+  max-width: 260px;
+}
+.explorer-sort-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.explorer-sort-btn:hover {
+  border-color: var(--accent);
+}
+.explorer-list {
+  display: grid;
+  gap: 6px;
+}
+.explorer-list-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+.rename-input {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  text-align: center;
+  width: 88px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+/* ---------- Dialog-Simulation (Module 7, 8, 12) ---------- */
+.dialog-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  max-width: 380px;
+}
+.dialog-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.dialog-action-btn {
+  margin-top: 10px;
+}
+.dialog-option-list {
+  display: grid;
+  gap: 8px;
+}
+.dialog-option-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+}
+.dialog-option-btn:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- Tastatur-Aufgaben ---------- */
+.task-input {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 320px;
+  margin-right: 10px;
+}
+.tab-fields {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tab-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Sitzungsabschluss ---------- */
+.summary-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.self-assessment {
+  margin-top: 1.2rem;
+}
+.hint-text {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Einstellungen ---------- */
+.settings-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 12px 0;
+  display: grid;
+  gap: 10px;
+}
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Barrierefreiheit ---------- */
+body.font-gross {
+  font-size: 19px;
+}
+body.kontrast-hoch {
+  --bg: #ffffff;
+  --ink: #000000;
+  --ink-muted: #2a2a2a;
+  --border: #000000;
+  --accent: #0b4d52;
+  --accent-strong: #063336;
+  --accent-bg: #d8ecee;
+  --node-neu: #6b6b6b;
+}
+body.weniger-bewegung * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Responsiv ---------- */
+@media (max-width: 640px) {
+  .module-layout {
+    flex-direction: column;
+  }
+  .path-panel {
+    display: none;
+  }
+  .desktop-stage {
+    grid-template-columns: repeat(2, 84px);
+    grid-auto-rows: 84px;
+  }
+}
